@@ -1,0 +1,137 @@
+import 'package:flutter/material.dart';
+import '../../widgets/custom_header.dart';
+import '../../widgets/custom_footer.dart';
+
+class DeathCertificateForm extends StatefulWidget {
+  const DeathCertificateForm({super.key});
+
+  @override
+  State<DeathCertificateForm> createState() => _DeathCertificateFormState();
+}
+
+class _DeathCertificateFormState extends State<DeathCertificateForm> {
+  final _formKey = GlobalKey<FormState>();
+
+  @override
+  Widget build(BuildContext context) {
+    double width = MediaQuery.of(context).size.width;
+    bool isMobile = width < 900;
+
+    return Scaffold(
+      endDrawer: isMobile ? const MobileDrawer() : null,
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            const CustomHeader(),
+            
+            // Header Section
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(vertical: 40),
+              decoration: const BoxDecoration(
+                color: Color(0xFFfef2f2),
+                border: Border(bottom: BorderSide(color: Color(0xFFfee2e2))),
+              ),
+              child: Column(
+                children: [
+                  const Text(
+                    'मृत्यु दाखला अर्ज',
+                    style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Color(0xFF991b1b)),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    'मयत व्यक्तीची माहिती अचूक भरा.',
+                    style: TextStyle(fontSize: 16, color: const Color(0xFF64748b)),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
+            ),
+
+            // Form Section
+            Container(
+              padding: EdgeInsets.symmetric(
+                vertical: 60,
+                horizontal: isMobile ? 20 : (width - 800) / 2 > 0 ? (width - 800) / 2 : 40,
+              ),
+              child: Container(
+                padding: const EdgeInsets.all(40),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                  boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 20)],
+                  border: Border.all(color: const Color(0xFFf1f5f9)),
+                ),
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text('मयत व्यक्तीची माहिती', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Color(0xFF1e293b))),
+                      const SizedBox(height: 25),
+                      _buildTextField('मयत व्यक्तीचे पूर्ण नाव'),
+                      const SizedBox(height: 20),
+                      Row(
+                        children: [
+                          Expanded(child: _buildTextField('मृत्यु दिनांक', icon: Icons.calendar_today)),
+                          const SizedBox(width: 20),
+                          Expanded(child: _buildTextField('वय')),
+                        ],
+                      ),
+                      const SizedBox(height: 20),
+                      _buildTextField('मृत्युचे ठिकाण'),
+                      
+                      const SizedBox(height: 40),
+                      const Text('अर्जदाराची माहिती', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Color(0xFF1e293b))),
+                      const SizedBox(height: 25),
+                      _buildTextField('अर्जदाराचे पूर्ण नाव'),
+                      const SizedBox(height: 20),
+                      _buildTextField('मयत व्यक्तीशी नाते'),
+                      const SizedBox(height: 20),
+                      _buildTextField('मोबाईल नंबर'),
+                      const SizedBox(height: 20),
+                      _buildTextField('आधार कार्ड क्रमांक'),
+                      
+                      const SizedBox(height: 40),
+                      ElevatedButton(
+                        onPressed: () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('अर्ज यशस्वीरित्या सादर केला!')),
+                          );
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF991b1b),
+                          foregroundColor: Colors.white,
+                          minimumSize: const Size(double.infinity, 60),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        ),
+                        child: const Text('अर्ज सादर करा', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            
+            const CustomFooter(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTextField(String label, {IconData? icon, int maxLines = 1}) {
+    return TextFormField(
+      maxLines: maxLines,
+      decoration: InputDecoration(
+        labelText: label,
+        prefixIcon: icon != null ? Icon(icon, color: const Color(0xFF64748b)) : null,
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFe2e8f0))),
+        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFFe2e8f0))),
+        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFF991b1b), width: 2)),
+        filled: true,
+        fillColor: const Color(0xFFfcfcfc),
+      ),
+    );
+  }
+}

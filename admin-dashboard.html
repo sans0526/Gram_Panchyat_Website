@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>एडमिन डॅशबोर्ड - कामेरी ग्रामपंचायत</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Marathi:wght@400;500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans Marathi', 'Poppins', sans-serif; }
+        .sidebar-link { @apply flex items-center p-4 rounded-xl transition-all duration-300 cursor-pointer text-blue-100 hover:bg-blue-800; }
+        .sidebar-link.active { @apply bg-blue-800 text-white border-l-4 border-yellow-400 shadow-lg; }
+        .sidebar-link.active .icon-box { @apply bg-yellow-400 text-blue-900; }
+        .section-animate { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #1e3a8a; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-900">
+
+    <div class="flex h-screen overflow-hidden">
+        <div class="w-72 bg-[#1e3a8a] text-white shadow-2xl hidden md:flex flex-col h-screen">
+            <div class="p-8 border-b border-blue-800/50 bg-[#1a365d]">
+                <h2 class="text-2xl font-extrabold text-yellow-400 tracking-tight flex items-center gap-2">
+                    <span class="bg-yellow-400 w-2 h-8 rounded-full"></span> एडमिन पॅनल
+                </h2>
+                <p class="text-blue-200 text-xs mt-3 uppercase tracking-wider italic">कामेरी ग्रामपंचायत</p>
+            </div>
+
+            <nav class="mt-6 flex-1 px-4 space-y-3">
+                <div class="sidebar-link active" id="link-dashboard" onclick="showSection('dashboard')">
+                    <div class="icon-box p-2 bg-blue-800/50 rounded-lg mr-4">📊</div>
+                    <span class="font-medium text-lg">डॅशबोर्ड</span>
+                </div>
+                <div class="sidebar-link" id="link-notices" onclick="showSection('notices')">
+                    <div class="icon-box p-2 bg-blue-800/50 rounded-lg mr-4">📢</div>
+                    <span class="font-medium text-lg">सूचना व्यवस्थापन</span>
+                </div>
+                <div class="sidebar-link" id="link-complaints" onclick="showSection('complaints')">
+                    <div class="icon-box p-2 bg-blue-800/50 rounded-lg mr-4">⚠️</div>
+                    <span class="font-medium text-lg">तक्रार व्यवस्थापन</span>
+                </div>
+                <div class="sidebar-link" id="link-requirements" onclick="showSection('requirements')">
+                    <div class="icon-box p-2 bg-blue-800/50 rounded-lg mr-4">📄</div>
+                    <span class="font-medium text-lg">दस्तऐज व नियम</span>
+                </div>
+            </nav>
+
+            <div class="p-6">
+                <button onclick="location.reload()" class="w-full bg-red-600 hover:bg-red-700 text-white p-3 rounded-xl transition-all font-bold">लॉगआउट</button>
+            </div>
+        </div>
+
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <header class="bg-white border-b border-slate-200 px-8 py-5 flex justify-between items-center shadow-sm">
+                <div>
+                    <h1 class="text-2xl font-bold text-slate-800" id="pageTitle">डॅशबोर्ड</h1>
+                    <p class="text-slate-500 text-sm">स्वागत आहे, प्रशासक!</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-xs text-slate-400 font-bold uppercase tracking-widest">आजची तारीख</p>
+                    <p class="text-sm font-semibold text-blue-900" id="todayDate"></p>
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-y-auto p-8 bg-[#f8fafc]">
+                
+                <div id="dashboard-section" class="section section-animate">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-white rounded-2xl p-6 border-l-[6px] border-blue-600 shadow-sm">
+                            <p class="text-slate-500 text-xs font-bold uppercase tracking-wider">एकूण सूचना</p>
+                            <p class="text-4xl font-black text-slate-800 mt-1" id="dashNotices">0</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 border-l-[6px] border-red-500 shadow-sm">
+                            <p class="text-slate-500 text-xs font-bold uppercase tracking-wider">नवीन तक्रारी</p>
+                            <p class="text-4xl font-black text-slate-800 mt-1" id="dashComplaints">0</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 border-l-[6px] border-yellow-500 shadow-sm">
+                            <p class="text-slate-500 text-xs font-bold uppercase tracking-wider">स्थिती</p>
+                            <p class="text-2xl font-bold text-green-600 mt-2">ऑनलाईन</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="notices-section" class="section hidden section-animate">
+                    <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+                        <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+                            <span class="w-2 h-6 bg-blue-600 rounded"></span> नवी सूचना फॉर्म
+                        </h2>
+                        <form id="noticeForm" class="space-y-4">
+                            <input type="text" id="nTitle" required placeholder="सूचनेचे शीर्षक" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500">
+                            
+                            <textarea id="nContent" required rows="4" placeholder="सविस्तर माहिती..." class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <select id="nType" class="px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                                    <option value="महत्त्वाची">महत्त्वाची</option>
+                                    <option value="ग्रामसभा">ग्रामसभा</option>
+                                    <option value="कर आकारणी">कर आकारणी</option>
+                                    <option value="सेवा">सेवा</option>
+                                    <option value="इतर">इतर</option>
+                                </select>
+                                <input type="date" id="nDate" class="px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                            </div>
+
+                            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                                <label class="block text-sm font-bold text-blue-900 mb-2">📄 PDF फाइल अपलोड करा (वैकल्पिक)</label>
+                                <input type="file" id="nPDF" accept=".pdf" class="w-full px-4 py-2 bg-white border border-blue-300 rounded-lg outline-none cursor-pointer text-sm">
+                                <p class="text-xs text-blue-700 mt-1">💾 फाइल आपल्या ब्राउजरमध्ये स्टोर होईल - 5MB पर्यंत</p>
+                            </div>
+
+                            <div id="pdfPreview" class="hidden bg-green-50 border border-green-200 rounded-xl p-3">
+                                <p class="text-xs text-green-800"><strong>✅ PDF निवडली आहे:</strong> <span id="pdfName"></span></p>
+                            </div>
+
+                            <button type="submit" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-bold py-4 rounded-xl shadow-lg transition-all active:scale-95">सूचना प्रकाशित करा</button>
+                        </form>
+                    </div>
+                    <div id="noticesList" class="mt-8 max-w-3xl mx-auto space-y-4"></div>
+                </div>
+
+                <div id="complaints-section" class="section hidden section-animate">
+                    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-xl font-bold">नागरिकांच्या तक्रारी</h2>
+                            <button onclick="clearComplaints()" class="text-sm bg-red-100 text-red-600 px-3 py-1 rounded hover:bg-red-600 hover:text-white transition-all">सर्व हटवा</button>
+                        </div>
+                        <div id="complaintsList" class="space-y-4"></div>
+                    </div>
+                </div>
+
+                <div id="requirements-section" class="section hidden section-animate">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border max-w-4xl mx-auto">
+                        <h2 class="text-xl font-bold mb-4">दस्तऐज व नियम</h2>
+                        <p class="text-slate-500">येथे आपण अर्जांसाठी लागणारे दस्तऐज व्यवस्थापित करू शकता.</p>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        let notices = JSON.parse(localStorage.getItem('gp_notices') || '[]');
+        let complaints = [];
+        let selectedPDFData = null;
+
+        function init() {
+            document.getElementById('todayDate').textContent = new Date().toLocaleDateString('mr-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            updateCounts();
+        }
+
+        function updateCounts() {
+            document.getElementById('dashNotices').textContent = notices.length;
+            document.getElementById('dashComplaints').textContent = complaints.length;
+        }
+
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+            document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+            document.getElementById(id + '-section').classList.remove('hidden');
+            document.getElementById('link-' + id).classList.add('active');
+            
+            const titles = { dashboard: 'डॅशबोर्ड', notices: 'सूचना व्यवस्थापन', complaints: 'तक्रार व्यवस्थापन', requirements: 'दस्तऐज व नियम' };
+            document.getElementById('pageTitle').textContent = titles[id];
+
+            if(id === 'notices') renderNotices();
+            if(id === 'complaints') loadComplaints();
+        }
+
+        async function loadComplaints() {
+            try {
+                const res = await fetch('http://localhost:3000/complaints');
+                if (!res.ok) throw new Error('Server error');
+                complaints = await res.json();
+                renderComplaints();
+                updateCounts();
+            } catch (err) {
+                console.error('Failed to load complaints:', err);
+                document.getElementById('complaintsList').innerHTML = `<p class="text-center text-red-500 py-6">तक्रार लोड करता आल्या नाहीत. सर्व्हर सुरू आहे का?</p>`;
+            }
+        }
+
+        // PDF Handling
+        document.getElementById('nPDF').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file && file.size <= 5 * 1024 * 1024) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    selectedPDFData = { name: file.name, data: event.target.result };
+                    document.getElementById('pdfName').textContent = file.name;
+                    document.getElementById('pdfPreview').classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Notice Submit
+        document.getElementById('noticeForm').onsubmit = function(e) {
+            e.preventDefault();
+            const notice = {
+                id: Date.now(),
+                title: document.getElementById('nTitle').value,
+                content: document.getElementById('nContent').value,
+                type: document.getElementById('nType').value,
+                date: document.getElementById('nDate').value || new Date().toISOString().split('T')[0],
+                pdf: selectedPDFData
+            };
+            notices.unshift(notice);
+            localStorage.setItem('gp_notices', JSON.stringify(notices));
+            selectedPDFData = null;
+            document.getElementById('pdfPreview').classList.add('hidden');
+            this.reset();
+            renderNotices();
+            updateCounts();
+        };
+
+        function renderNotices() {
+            const list = document.getElementById('noticesList');
+            list.innerHTML = notices.map(n => `
+                <div class="bg-white p-5 rounded-xl border border-slate-100 shadow-sm flex justify-between items-center">
+                    <div>
+                        <span class="text-[10px] font-bold bg-blue-100 text-blue-600 px-2 py-0.5 rounded uppercase">${n.type}</span>
+                        <h4 class="font-bold text-slate-800 mt-1">${n.title}</h4>
+                        <p class="text-xs text-slate-400 mt-1">तारीख: ${n.date} ${n.pdf ? '📎 PDF सोबत' : ''}</p>
+                    </div>
+                    <button onclick="deleteNotice(${n.id})" class="text-red-400 hover:text-red-600">🗑️</button>
+                </div>
+            `).join('');
+        }
+
+        function deleteNotice(id) {
+            notices = notices.filter(n => n.id !== id);
+            localStorage.setItem('gp_notices', JSON.stringify(notices));
+            renderNotices();
+            updateCounts();
+        }
+
+        // Complaints Rendering
+        function renderComplaints() {
+            const list = document.getElementById('complaintsList');
+            if (!Array.isArray(complaints) || complaints.length === 0) {
+                list.innerHTML = `<p class="text-center text-slate-400 py-10 italic">एकही तक्रार उपलब्ध नाही.</p>`;
+                return;
+            }
+            list.innerHTML = complaints.map(c => `
+                <div class="p-4 border rounded-xl bg-slate-50">
+                    <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-bold text-slate-800">${c.details ? c.details.substring(0,60) : 'तक्रार'}</h4>
+                                <span class="text-xs text-slate-400">ID: ${c.ticketNo || c.ticket_no || c.id}</span>
+                            </div>
+                            <p class="text-sm text-slate-600 mt-2">${c.details || ''}</p>
+                            <div class="mt-3 text-xs text-slate-500">
+                                <strong>नाव:</strong> ${c.name || '---'} &nbsp; • &nbsp; <strong>फोन:</strong> ${c.phone || '---'}
+                            </div>
+                            ${c.file_path ? `<div class="mt-2"><a href="${c.file_path}" target="_blank" class="text-blue-700 underline text-xs">अपलोड केलेले फायली पहा</a></div>` : ''}
+                        </div>
+                    </div>
+                    <div class="mt-3 text-right">
+                        <button onclick="deleteSingleComplaint(${c.id})" class="text-red-500 px-3 py-1 rounded bg-red-50 hover:bg-red-100">हटवा</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function deleteSingleComplaint(id) {
+            if (!confirm('ही तक्रार कायमची हटवायची?')) return;
+            try {
+                const res = await fetch('http://localhost:3000/complaints/' + id, { method: 'DELETE' });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    await loadComplaints();
+                } else {
+                    alert('हटवण्यात त्रुटी: ' + (data.error || JSON.stringify(data)));
+                }
+            } catch (err) {
+                console.error(err);
+                alert('सर्व्हरशी संपर्क साधता आला नाही.');
+            }
+        }
+
+        async function clearComplaints() {
+            if (!confirm('सर्व तक्रारी हटवायच्या? हे कायमचे पाऊल आहे.')) return;
+            try {
+                const res = await fetch('http://localhost:3000/complaints', { method: 'DELETE' });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    await loadComplaints();
+                } else {
+                    alert('हटवण्यात त्रुटी: ' + (data.error || JSON.stringify(data)));
+                }
+            } catch (err) {
+                console.error(err);
+                alert('सर्व्हरशी संपर्क साधता आला नाही.');
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>

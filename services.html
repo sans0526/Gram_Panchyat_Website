@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>योजना व सेवा - कामेरी ग्रामपंचायत</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Marathi:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans Marathi', 'Poppins', sans-serif; }
+        .tab-active { background-color: white; shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1); color: #1e3a8a; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <header class="bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="Home.html" class="flex items-center gap-3">
+                <img src="assets/images/logo.svg" alt="कामेरी ग्रामपंचायत लोगो" class="w-12 h-12">
+                <div class="text-slate-900 font-bold text-lg">कामेरी ग्रामपंचायत</div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-slate-700 font-medium">
+                <a href="Home.html" class="hover:text-blue-700">मुख्यपृष्ठ</a>
+                <a href="about.html" class="hover:text-blue-700">ग्रामपंचायत विषयी</a>
+                <a href="services.html" class="hover:text-blue-700">सेवा</a>
+                <a href="members.html" class="hover:text-blue-700">सदस्य</a>
+                <a href="notices.html" class="hover:text-blue-700">सूचना</a>
+                <a href="contact.html" class="hover:text-blue-700">संपर्क</a>
+            </nav>
+
+            <div class="md:hidden">
+                <button id="nav-toggle" aria-label="Toggle navigation" class="text-slate-700">☰</button>
+            </div>
+        </div>
+
+        <div id="mobile-nav" class="hidden md:hidden bg-white border-t border-slate-100">
+            <div class="container mx-auto px-4 py-4 flex flex-col gap-3">
+                <a href="Home.html" class="block">मुख्यपृष्ठ</a>
+                <a href="about.html" class="block">ग्रामपंचायत विषयी </a>
+                <a href="services.html" class="block">सेवा</a>
+                <a href="members.html" class="block">सदस्य</a>
+                <a href="notices.html" class="block">सूचना</a>
+                <a href="contact.html" class="block">संपर्क</a>
+            </div>
+        </div>
+        <script>
+            const btn = document.getElementById('nav-toggle');
+            const mobile = document.getElementById('mobile-nav');
+            if (btn) btn.addEventListener('click', () => { mobile.classList.toggle('hidden'); });
+        </script>
+    </header>
+
+    <main class="container mx-auto px-4 py-12 space-y-12">
+        <div class="text-center space-y-4 max-w-3xl mx-auto">
+            <h1 class="text-4xl font-bold text-blue-900">योजना व सेवा</h1>
+            <p class="text-lg text-slate-500">
+                ग्रामस्थांसाठी उपलब्ध असलेल्या विविध शासकीय योजना आणि सुविधा
+            </p>
+        </div>
+
+        <div class="flex justify-center">
+            <div class="bg-slate-200 p-1 rounded-lg flex w-full max-w-[400px] shadow-inner">
+                <button onclick="switchTab('services')" id="btn-services" class="flex-1 py-2 rounded-md font-bold transition-all tab-active">
+                    नागरी सुविधा
+                </button>
+                <button onclick="switchTab('schemes')" id="btn-schemes" class="flex-1 py-2 rounded-md font-bold transition-all text-slate-600">
+                    शासकीय योजना
+                </button>
+            </div>
+        </div>
+
+        <div id="tab-services" class="block space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A10.003 10.003 0 0112 3c1.268 0 2.39.606 3.1 1.543M6.753 20.571l-1.07-3.21m9.954-11.434l1.07 3.21m0 0a8.001 8.001 0 01-14.463 6.621l1.07-3.21m3.438-7.712L12 11V3"></path></svg>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">पाणी पुरवठा</h3>
+                    <p class="text-slate-500 mb-4 text-sm">गावात दररोज सकाळी ६ ते ९ या वेळेत शुद्ध पाणीपुरवठा केला जातो.</p>
+                    <ul class="text-sm space-y-2">
+                        <li class="flex items-center gap-2 text-slate-700"><span class="text-green-500">✔</span> नियमित पाणी क्लोरीनेशन</li>
+                        <li class="flex items-center gap-2 text-slate-700"><span class="text-green-500">✔</span> गळती दुरुस्ती पथक</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0v-5a2 2 0 012-2h4"></path></svg>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">घरपट्टी</h3>
+                    <p class="text-slate-500 mb-4 text-sm">मालमत्ता कर आकारणी व घरपट्टी भरण्याची मदत व मार्गदर्शन.</p>
+                    <ul class="text-sm space-y-2">
+                        <li class="flex items-center gap-2 text-slate-700"><span class="text-green-500">✔</span> ऑनलाइन अर्ज मार्गदर्शक</li>
+                        <li class="flex items-center gap-2 text-slate-700"><span class="text-green-500">✔</span> कर सवलतीची माहिती</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">विद्युत जोडणी</h3>
+                    <p class="text-slate-500 mb-4 text-sm">नवीन विद्युत जोडणी व मीटर बदलाई चे अर्ज.</p>
+                    <ul class="text-sm space-y-2">
+                        <li class="flex items-center gap-2 text-slate-700"><span class="text-green-500">✔</span> विद्युत कनेक्शन अर्ज</li>
+                        <li class="flex items-center gap-2 text-slate-700"><span class="text-green-500">✔</span> मीटर दुरुस्ती सेवा</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">स्वच्छता सेवा</h3>
+                    <p class="text-slate-500 mb-4 text-sm">गावाची स्वच्छता व कचरा व्यवस्थापन.</p>
+                    <ul class="text-sm space-y-2">
+                        <li class="flex items-center gap-2 text-slate-700"><span class="text-green-500">✔</span> सप्ताहिक सफाई</li>
+                        <li class="flex items-center gap-2 text-slate-700"><span class="text-green-500">✔</span> कचरा संकलन व निष्पादन</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-red-100 text-red-600 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4v.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">आरोग्य सेवा</h3>
+                    <p class="text-slate-500 mb-4 text-sm">गावातील प्राथमिक आरोग्य केंद्र सुविधा.</p>
+                    <ul class="text-sm space-y-2">
+                        <li class="flex items-center gap-2 text-slate-700"><span class="text-green-500">✔</span> सामान्य परामर्श सेवा</li>
+                        <li class="flex items-center gap-2 text-slate-700"><span class="text-green-500">✔</span> वैद्यकीय शिक्षण</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-cyan-100 text-cyan-600 rounded-full flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C6.5 6.253 2 10.998 2 17s4.5 10.747 10 10.747c5.5 0 10-4.996 10-10.747S17.5 6.253 12 6.253z"></path></svg>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">शिक्षण सेवा</h3>
+                    <p class="text-slate-500 mb-4 text-sm">गावातील शाळा व शिक्षा केंद्र सूचना.</p>
+                    <ul class="text-sm space-y-2">
+                        <li class="flex items-center gap-2 text-slate-700"><span class="text-green-500">✔</span> प्राथमिक व माध्यमिक शाळा</li>
+                        <li class="flex items-center gap-2 text-slate-700"><span class="text-green-500">✔</span> प्रशिक्षण कार्यक्रम</li>
+                    </ul>
+                </div>
+
+
+            </div>
+        </div>
+
+        <div id="tab-schemes" class="hidden space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold">🏠</div>
+                        <span class="bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full">केंद्र सरकार</span>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">पंतप्रधान आवास योजना</h3>
+                    <p class="text-slate-500 mb-4 text-sm">घरकुल बांधकामासाठी आर्थिक मदत.</p>
+                    <a href="#" class="text-green-600 font-semibold text-sm hover:underline">अधिक माहिती →</a>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold">👤</div>
+                        <span class="bg-blue-200 text-blue-800 text-xs font-bold px-3 py-1 rounded-full">राज्य सरकार</span>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">श्रावणबाळ योजना</h3>
+                    <p class="text-slate-500 mb-4 text-sm">जोश नागरिकांसाठी निवृत्तीवेतन योजना.</p>
+                    <a href="#" class="text-blue-600 font-semibold text-sm hover:underline">अधिक माहिती →</a>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold">✓</div>
+                        <span class="bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full">केंद्र सरकार</span>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">स्वच्छ भारत मिशन</h3>
+                    <p class="text-slate-500 mb-4 text-sm">शौचालय बांधकामासाठी अनुदान.</p>
+                    <a href="#" class="text-green-600 font-semibold text-sm hover:underline">अधिक माहिती →</a>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold">💧</div>
+                        <span class="bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full">केंद्र सरकार</span>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">जल जीवन मिशन</h3>
+                    <p class="text-slate-500 mb-4 text-sm">हर घर जल - नळ पाणी पुरवठा योजना.</p>
+                    <a href="#" class="text-green-600 font-semibold text-sm hover:underline">अधिक माहिती →</a>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold">🌾</div>
+                        <span class="bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full">केंद्र सरकार</span>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">महात्मा गांधी रोजगार हमी</h3>
+                    <p class="text-slate-500 mb-4 text-sm">ग्रामीण भागात रोजगाराची हमी.</p>
+                    <a href="#" class="text-green-600 font-semibold text-sm hover:underline">अधिक माहिती →</a>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold">👤</div>
+                        <span class="bg-blue-200 text-blue-800 text-xs font-bold px-3 py-1 rounded-full">राज्य सरकार</span>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">संजय गांधी निराधार योजना</h3>
+                    <p class="text-slate-500 mb-4 text-sm">निराधार व्यक्तींना आर्थिक मदत.</p>
+                    <a href="#" class="text-blue-600 font-semibold text-sm hover:underline">अधिक माहिती →</a>
+                </div>
+            </div>
+        </div>
+
+        <script src="script.js"></script>
+
+    </main>
+
+    <footer class="bg-slate-900 text-white py-16 mt-16 border-t-4 border-yellow-500">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-yellow-400">कामेरी ग्रामपंचायत</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">वाळवा तालुक्यातील एक प्रगत आणि आदर्श गाव.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-yellow-400">लिंक्स</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="Home.html" class="text-slate-300 hover:text-yellow-400 transition">मुख्यपृष्ठ</a></li>
+                        <li><a href="about.html" class="text-slate-300 hover:text-yellow-400 transition">आमच्याबद्दल</a></li>
+                        <li><a href="services.html" class="text-slate-300 hover:text-yellow-400 transition">सेवा</a></li>
+                        <li><a href="members.html" class="text-slate-300 hover:text-yellow-400 transition">सदस्य</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-yellow-400">अधिक</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="notices.html" class="text-slate-300 hover:text-yellow-400 transition">सूचना</a></li>
+                        <li><a href="contact.html" class="text-slate-300 hover:text-yellow-400 transition">संपर्क</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-yellow-400">संपर्क</h4>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li>📍 कामेरी, वाळवा</li>
+                        <li>📞 +91 XXXX-XXXX-XXXX</li>
+                        <li>📧 info@kameri.gov.in</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-700 pt-8 text-center">
+                <p class="text-slate-400 text-sm">© 2026 कामेरी ग्रामपंचायत. सर्व हक्क राखीव.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

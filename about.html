@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>आमच्याविषयी - कामेरी ग्रामपंचायत</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Marathi:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans Marathi', 'Poppins', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <header class="bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="Home.html" class="flex items-center gap-3">
+                <img src="assets/images/logo.svg" alt="कामेरी ग्रामपंचायत लोगो" class="w-12 h-12">
+                <div class="text-slate-900 font-bold text-lg">कामेरी ग्रामपंचायत</div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-slate-700 font-medium">
+                <a href="Home.html" class="hover:text-blue-700">मुख्यपृष्ठ</a>
+                <a href="about.html" class="hover:text-blue-700">ग्रामपंचायत विषयी</a>
+                <a href="services.html" class="hover:text-blue-700">सेवा</a>
+                <a href="members.html" class="hover:text-blue-700">सदस्य</a>
+                <a href="notices.html" class="hover:text-blue-700">सूचना</a>
+                <a href="contact.html" class="hover:text-blue-700">संपर्क</a>
+            </nav>
+
+            <div class="md:hidden">
+                <button id="nav-toggle" aria-label="Toggle navigation" class="text-slate-700">☰</button>
+            </div>
+        </div>
+
+        <div id="mobile-nav" class="hidden md:hidden bg-white border-t border-slate-100">
+            <div class="container mx-auto px-4 py-4 flex flex-col gap-3">
+                <a href="Home.html" class="block">मुख्यपृष्ठ</a>
+                <a href="about.html" class="block">ग्रामपंचायत विषयी</a>
+                <a href="services.html" class="block">सेवा</a>
+                <a href="members.html" class="block">सदस्य</a>
+                <a href="notices.html" class="block">सूचना</a>
+                <a href="contact.html" class="block">संपर्क</a>
+            </div>
+        </div>
+        <script>
+            const btn = document.getElementById('nav-toggle');
+            const mobile = document.getElementById('mobile-nav');
+            if (btn) btn.addEventListener('click', () => { mobile.classList.toggle('hidden'); });
+        </script>
+    </header>
+
+    <main class="container mx-auto px-4 py-12 space-y-12">
+        
+        <div class="text-center space-y-4 max-w-3xl mx-auto">
+            <h1 class="text-4xl font-bold text-blue-900">आमच्याविषयी</h1>
+            <p class="text-lg text-slate-500">
+                कामेरी ग्रामपंचायत - पारदर्शकता, विकास आणि लोकसहभागाचे प्रतीक.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+            
+            <div class="space-y-6">
+                <h2 class="text-2xl font-bold text-slate-800 border-b-4 border-yellow-500 inline-block pb-2">ग्रामपंचायत माहिती</h2>
+                <div class="text-lg text-slate-600 leading-relaxed space-y-4">
+                    <p>
+                        कामेरी हे गाव सांगली जिल्ह्यातील वाळवा तालुक्यात वसलेले आहे. गावाला मोठी ऐतिहासिक आणि सामाजिक पार्श्वभूमी लाभली आहे. 
+                        गावाची ग्रामपंचायत १९५६ साली स्थापन झाली असून, तेव्हापासून आजपर्यंत गावाने विकासाचे अनेक टप्पे पार केले आहेत.
+                    </p>
+                    <p>
+                        कृष्णा नदीच्या सुपीक पट्ट्यात असल्याने येथे शेती हा मुख्य व्यवसाय आहे. ऊस, सोयाबीन आणि हळद ही येथील प्रमुख पिके आहेत. 
+                        गावात सहकार क्षेत्रामुळे मोठी आर्थिक उलाढाल होते.
+                    </p>
+                    <p>
+                        शिक्षण, आरोग्य आणि पायाभूत सुविधांमध्ये कामेरी गाव नेहमीच अग्रेसर राहिले आहे. संत गाडगेबाबा ग्रामस्वच्छता अभियानात गावाने विशेष नैपुण्य मिळवले आहे.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg border-t-4 border-blue-900 overflow-hidden">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-6 text-center bg-slate-100 py-3 rounded-md text-blue-900">गावाची सांख्यिकी माहिती</h3>
+                    
+                    <table class="w-full text-left border-collapse">
+                        <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="py-4 text-slate-500 flex items-center">
+                                    <svg class="w-5 h-5 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                    जिल्हा
+                                </td>
+                                <td class="py-4 font-bold text-right text-slate-800">सांगली</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 text-slate-500 flex items-center">
+                                    <svg class="w-5 h-5 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                                    तालुका
+                                </td>
+                                <td class="py-4 font-bold text-right text-slate-800">वाळवा</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 text-slate-500 flex items-center">
+                                    <svg class="w-5 h-5 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                    स्थापना वर्ष
+                                </td>
+                                <td class="py-4 font-bold text-right text-slate-800">१९५६</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 text-slate-500 flex items-center">
+                                    <svg class="w-5 h-5 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                                    एकूण लोकसंख्या
+                                </td>
+                                <td class="py-4 font-bold text-right text-slate-800">१५,०००+ (अंदाजे)</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 text-slate-500 flex items-center">
+                                    <svg class="w-5 h-5 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    साक्षरता दर
+                                </td>
+                                <td class="py-4 font-bold text-right text-slate-800">८८%</td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 text-slate-500 flex items-center border-0">
+                                    <svg class="w-5 h-5 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                                    एकूण वॉर्ड
+                                </td>
+                                <td class="py-4 font-bold text-right text-slate-800 border-0">६</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+            <div class="bg-blue-50 p-8 rounded-2xl border border-blue-100 shadow-sm">
+                <h3 class="text-2xl font-bold text-blue-900 mb-4 flex items-center gap-3">
+                    <svg class="h-8 w-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    आमची दृष्टी (Vision)
+                </h3>
+                <p class="text-slate-700 leading-relaxed text-lg italic">
+                    "कामेरी गावाला एक आदर्श, स्वच्छ, सुंदर आणि स्वयंपूर्ण गाव बनवणे. जिथे प्रत्येक नागरिकाला मूलभूत सुविधा मिळतील आणि विकासाची समान संधी उपलब्ध होईल."
+                </p>
+            </div>
+            
+            <div class="bg-yellow-50 p-8 rounded-2xl border border-yellow-100 shadow-sm">
+                <h3 class="text-2xl font-bold text-yellow-800 mb-4 flex items-center gap-3">
+                    <svg class="h-8 w-8 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                    आमचे ध्येय (Mission)
+                </h3>
+                <ul class="space-y-3 text-slate-700 list-none text-lg">
+                    <li class="flex items-start gap-2">
+                        <span class="text-yellow-600 mt-1">✔</span> १००% साक्षरता आणि डिजिटल साक्षरता
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-yellow-600 mt-1">✔</span> कचरामुक्त आणि प्लास्टिकमुक्त गाव
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-yellow-600 mt-1">✔</span> शुद्ध आणि मुबलक पाणीपुरवठा
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-yellow-600 mt-1">✔</span> महिला सक्षमीकरण आणि बचत गटांना प्रोत्साहन
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-yellow-600 mt-1">✔</span> पर्यावरण संवर्धन आणि वृक्षारोपण
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-slate-900 text-white py-16 mt-16 border-t-4 border-yellow-500">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-yellow-400">कामेरी ग्रामपंचायत</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        वाळवा तालुक्यातील एक प्रगत आणि आदर्श गाव. स्वच्छ, सुंदर आणि समृद्ध कामेरी.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-yellow-400">लिंक्स</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="Home.html" class="text-slate-300 hover:text-yellow-400 transition">मुख्यपृष्ठ</a></li>
+                        <li><a href="about.html" class="text-slate-300 hover:text-yellow-400 transition">ग्रामपंचायत विषयी</a></li>
+                        <li><a href="services.html" class="text-slate-300 hover:text-yellow-400 transition">सेवा</a></li>
+                        <li><a href="members.html" class="text-slate-300 hover:text-yellow-400 transition">सदस्य</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-yellow-400">अधिक</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="notices.html" class="text-slate-300 hover:text-yellow-400 transition">सूचना</a></li>
+                        <li><a href="contact.html" class="text-slate-300 hover:text-yellow-400 transition">संपर्क</a></li>
+                        <li><a href="takara-nivar.html" class="text-slate-300 hover:text-yellow-400 transition">तक्रार सादर करा</a></li>
+                        <li><a href="#" class="text-slate-300 hover:text-yellow-400 transition">गोपनीयता धोरण</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-yellow-400">संपर्क</h4>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li>📍 कामेरी, वाळवा</li>
+                        <li>📞 +91 XXXX-XXXX-XXXX</li>
+                        <li>📧 info@kameri.gov.in</li>
+                        <li class="pt-2">सोम - शुक्र: 10 AM - 5 PM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-700 pt-8 text-center">
+                <p class="text-slate-400 text-sm">© 2026 कामेरी ग्रामपंचायत. सर्व हक्क राखीव.</p>
+                <p class="text-slate-500 text-xs mt-2">ही अधिकृत ग्रामपंचायत माहिती वेबसाईट आहे.</p>
+                <p class="text-slate-500 text-xs mt-3">
+                    <a href="admin-login.html" class="text-blue-400 hover:text-blue-300">एडमिन पॅनल</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>सूचना व बातम्या - कामेरी ग्रामपंचायत</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Marathi:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans Marathi', 'Poppins', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <header class="bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="Home.html" class="flex items-center gap-3">
+                <img src="assets/images/logo.svg" alt="कामेरी ग्रामपंचायत लोगो" class="w-12 h-12">
+                <div class="text-slate-900 font-bold text-lg">कामेरी ग्रामपंचायत</div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-slate-700 font-medium">
+                <a href="Home.html" class="hover:text-blue-700">मुख्यपृष्ठ</a>
+                <a href="about.html" class="hover:text-blue-700">ग्रामपंचायत विषयी</a>
+                <a href="services.html" class="hover:text-blue-700">सेवा</a>
+                <a href="members.html" class="hover:text-blue-700">सदस्य</a>
+                <a href="notices.html" class="hover:text-blue-700">सूचना</a>
+                <a href="contact.html" class="hover:text-blue-700">संपर्क</a>
+            </nav>
+
+            <div class="md:hidden">
+                <button id="nav-toggle" aria-label="Toggle navigation" class="text-slate-700">☰</button>
+            </div>
+        </div>
+
+        <div id="mobile-nav" class="hidden md:hidden bg-white border-t border-slate-100">
+            <div class="container mx-auto px-4 py-4 flex flex-col gap-3">
+                <a href="Home.html" class="block">मुख्यपृष्ठ</a>
+                <a href="about.html" class="block">ग्रामपंचायत विषयी</a>
+                <a href="services.html" class="block">सेवा</a>
+                <a href="members.html" class="block">सदस्य</a>
+                <a href="notices.html" class="block">सूचना</a>
+                <a href="contact.html" class="block">संपर्क</a>
+            </div>
+        </div>
+        <script>
+            const btn = document.getElementById('nav-toggle');
+            const mobile = document.getElementById('mobile-nav');
+            if (btn) btn.addEventListener('click', () => { mobile.classList.toggle('hidden'); });
+        </script>
+    </header>
+
+    <main class="container mx-auto px-4 py-12 space-y-8">
+        
+        <div class="text-center space-y-4 max-w-3xl mx-auto mb-12">
+            <h1 class="text-4xl font-bold text-blue-900">सूचना / बातम्या</h1>
+            <p class="text-lg text-slate-500">
+                ग्रामपंचायतीच्या ताज्या सूचना, ठराव आणि महत्त्वाच्या घडामोडी
+            </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto space-y-6" id="noticesList">
+            <!-- Notices will be loaded dynamically from localStorage -->
+        </div>
+
+        <!-- No Notices Message -->
+        <div id="noNoticesMsg" class="max-w-4xl mx-auto bg-blue-50 border border-blue-200 rounded-lg p-8 text-center hidden">
+            <svg class="w-16 h-16 text-blue-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <p class="text-blue-900 font-medium">अद्यापही कोणतीही सूचना प्रकाशित नाहीत</p>
+        </div>
+
+    </main>
+
+    <!-- PDF Modal -->
+    <div id="pdfModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-xl max-w-3xl w-full max-h-[90vh] flex flex-col">
+            <div class="flex justify-between items-center p-4 border-b border-slate-200">
+                <h2 class="text-lg font-bold text-slate-900">PDF व्यूअर</h2>
+                <button onclick="closePDF()" class="text-slate-500 hover:text-slate-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="flex-1 overflow-auto">
+                <embed id="pdfEmbed" src="" type="application/pdf" class="w-full h-full" />
+            </div>
+            <div class="flex gap-2 p-4 border-t border-slate-200 justify-between items-center">
+                <div class="text-sm text-slate-600">
+                    📄 <span id="pdfFileName"></span>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="downloadPDF()" class="flex items-center px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white font-medium rounded-md transition">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        डाउनलोड करा
+                    </button>
+                    <button onclick="closePDF()" class="px-4 py-2 bg-slate-300 hover:bg-slate-400 text-slate-800 font-medium rounded-md transition">
+                        बंद करा
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-slate-900 text-white py-16 mt-16 border-t-4 border-yellow-500">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-yellow-400">कामेरी ग्रामपंचायत</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        वाळवा तालुक्यातील एक प्रगत आणि आदर्श गाव. स्वच्छ, सुंदर आणि समृद्ध कामेरी.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-yellow-400">लिंक्स</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="Home.html" class="text-slate-300 hover:text-yellow-400 transition">मुख्यपृष्ठ</a></li>
+                        <li><a href="about.html" class="text-slate-300 hover:text-yellow-400 transition">ग्रामपंचायत विषयी</a></li>
+                        <li><a href="services.html" class="text-slate-300 hover:text-yellow-400 transition">सेवा</a></li>
+                        <li><a href="members.html" class="text-slate-300 hover:text-yellow-400 transition">सदस्य</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-yellow-400">अधिक</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="notices.html" class="text-slate-300 hover:text-yellow-400 transition">सूचना</a></li>
+                        <li><a href="contact.html" class="text-slate-300 hover:text-yellow-400 transition">संपर्क</a></li>
+                        <li><a href="#" class="text-slate-300 hover:text-yellow-400 transition">गोपनीयता धोरण</a></li>
+                        <li><a href="#" class="text-slate-300 hover:text-yellow-400 transition">अटी व शर्ती</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-yellow-400">संपर्क</h4>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li>📍 कामेरी, वाळवा</li>
+                        <li>📞 +91 XXXX-XXXX-XXXX</li>
+                        <li>📧 info@kameri.gov.in</li>
+                        <li class="pt-2">सोम - शुक्र: 10 AM - 5 PM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-700 pt-8 text-center">
+                <p class="text-slate-400 text-sm">© 2026 कामेरी ग्रामपंचायत. सर्व हक्क राखीव.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentPDFFile = '';
+
+        // Load notices from localStorage added by admin
+        function loadNotices() {
+            const notices = JSON.parse(localStorage.getItem('gp_notices') || '[]');
+            const noticesList = document.getElementById('noticesList');
+            const noNoticesMsg = document.getElementById('noNoticesMsg');
+
+            if (notices.length === 0) {
+                noNoticesMsg.classList.remove('hidden');
+                return;
+            }
+
+            noNoticesMsg.classList.add('hidden');
+            
+            // Map colors based on notice type
+            const typeColors = {
+                'महत्त्वाची': 'border-l-red-600 bg-red-50',
+                'ग्रामसभा': 'border-l-blue-700 bg-blue-50',
+                'कर आकारणी': 'border-l-orange-500 bg-orange-50',
+                'सेवा': 'border-l-green-600 bg-green-50',
+                'इतर': 'border-l-purple-600 bg-purple-50'
+            };
+
+            const typeBadgeColors = {
+                'महत्त्वाची': 'bg-red-100 text-red-700 border-red-100',
+                'ग्रामसभा': 'bg-blue-100 text-blue-700 border-blue-100',
+                'कर आकारणी': 'bg-orange-100 text-orange-700 border-orange-100',
+                'सेवा': 'bg-green-100 text-green-700 border-green-100',
+                'इतर': 'bg-purple-100 text-purple-700 border-purple-100'
+            };
+
+            noticesList.innerHTML = notices.map(notice => `
+                <div class="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow border-l-4 ${typeColors[notice.type] || 'border-l-blue-700'} overflow-hidden">
+                    <div class="p-6">
+                        <div class="flex flex-col md:flex-row gap-4 md:items-start justify-between mb-4">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 text-sm text-slate-500 mb-2 flex-wrap">
+                                    <span class="flex items-center gap-1">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2-2v12a2 2 0 002 2z"></path></svg>
+                                        ${notice.date || new Date().toLocaleDateString('mr-IN')}
+                                    </span>
+                                    <span class="px-2 py-0.5 rounded-full text-xs font-bold ${typeBadgeColors[notice.type] || 'bg-blue-50 text-blue-700 border-blue-100'} border">
+                                        ${notice.type || 'इतर'}
+                                    </span>
+                                </div>
+                                <h3 class="text-xl font-bold text-slate-800">${notice.title || 'बिना शीर्षकाची सूचना'}</h3>
+                            </div>
+                        </div>
+                        
+                        <p class="text-slate-600 leading-relaxed mb-4">
+                            ${notice.content || 'माहिती उपलब्ध नाही'}
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+                            ${notice.pdfData ? `
+                                <button onclick="downloadPDF(${index})" class="flex items-center px-4 py-2 bg-green-100 hover:bg-green-200 text-green-700 font-medium rounded-md transition">
+                                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M8 16.5a1 1 0 11-2 0 1 1 0 012 0zM15 7H4v5h11V7zM4 4a2 2 0 00-2 2v5a2 2 0 002 2h11a2 2 0 002-2V6a2 2 0 00-2-2H4zm11 14H4a2 2 0 01-2-2v-1h14v1a2 2 0 01-2 2z"></path></svg>
+                                    PDF डाउनलोड करा
+                                </button>
+                                <span class="text-xs text-green-700 font-bold">✅ ${notice.pdfData.name}</span>
+                            ` : `
+                                <button onclick="alert('या सूचनेसाठी PDF उपलब्ध नाही।')" class="flex items-center px-4 py-2 bg-red-100 hover:bg-red-200 text-red-700 font-medium rounded-md transition">
+                                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M8 16.5a1 1 0 11-2 0 1 1 0 012 0zM15 7H4v5h11V7zM4 4a2 2 0 00-2 2v5a2 2 0 002 2h11a2 2 0 002-2V6a2 2 0 00-2-2H4zm11 14H4a2 2 0 01-2-2v-1h14v1a2 2 0 01-2 2z"></path></svg>
+                                    PDF डाउनलोड करा
+                                </button>
+                                <span class="text-xs text-slate-400">📄 उपलब्ध नाही</span>
+                            `}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Load notices on page load and listen for storage changes
+        document.addEventListener('DOMContentLoaded', function() {
+            loadNotices();
+
+            // Listen for storage changes (when admin adds notices in another tab)
+            window.addEventListener('storage', function(e) {
+                if (e.key === 'gp_notices') {
+                    loadNotices();
+                }
+            });
+        });
+
+        function downloadPDF(index) {
+            const notices = JSON.parse(localStorage.getItem('gp_notices') || '[]');
+            const notice = notices[index];
+            
+            if (!notice || !notice.pdfData) {
+                alert('PDF उपलब्ध नाही');
+                return;
+            }
+
+            const link = document.createElement('a');
+            link.href = notice.pdfData.data;
+            link.download = notice.pdfData.name;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function openPDF(filename) {
+            currentPDFFile = filename;
+            document.getElementById('pdfEmbed').src = 'pdfs/' + filename;
+            document.getElementById('pdfFileName').textContent = filename;
+            document.getElementById('pdfModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+
+            // Handle PDF load errors
+            setTimeout(() => {
+                const pdfEmbed = document.getElementById('pdfEmbed');
+                if(!pdfEmbed.contentDocument && !pdfEmbed.src) {
+                    showPDFError();
+                }
+            }, 2000);
+        }
+
+        function closePDF() {
+            document.getElementById('pdfModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function downloadPDF() {
+            const link = document.createElement('a');
+            link.href = 'pdfs/' + currentPDFFile;
+            link.download = currentPDFFile;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function showPDFError() {
+            const pdfContent = document.querySelector('.flex-1.overflow-auto');
+            pdfContent.innerHTML = `
+                <div class="flex flex-col items-center justify-center h-full bg-slate-50 p-8">
+                    <svg class="w-16 h-16 text-red-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4v2m0 6a9 9 0 110-18 9 9 0 010 18z"></path>
+                    </svg>
+                    <p class="text-red-700 font-bold text-lg mb-2">PDF फाइल मिळाली नाही</p>
+                    <p class="text-slate-600 text-center">कृपया PDF फाइल pdfs/ फोल्डरमध्ये अपलोड करा</p>
+                    <p class="text-xs text-slate-500 mt-4">फाइल: pdfs/${currentPDFFile}</p>
+                </div>
+            `;
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('pdfModal').addEventListener('click', function(e) {
+            if(e.target === this) closePDF();
+        });
+
+        // Close with Escape key
+        document.addEventListener('keydown', function(e) {
+            if(e.key === 'Escape') closePDF();
+        });
+    </script>
+
+</body>
+</html>
